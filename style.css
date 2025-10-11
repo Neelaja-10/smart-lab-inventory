@@ -1,0 +1,208 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #f5f7fa;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #2980b9, #6dd5fa);
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tagline {
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+/* Top Controls */
+.top-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.search-container input {
+  width: 60%;
+  padding: 12px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+  border-color: #2980b9;
+  box-shadow: 0 0 8px rgba(41, 128, 185, 0.4);
+  outline: none;
+}
+
+/* Add Button */
+#addItemBtn {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#addItemBtn:hover {
+  background: #219150;
+  transform: scale(1.05);
+}
+
+/* Lab Cards */
+.lab-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+.lab-card {
+  background: white;
+  width: 360px;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lab-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.lab-card h2 {
+  background: #3498db;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+.lab-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.lab-card th, .lab-card td {
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+.booked {
+  color: red;
+  font-weight: bold;
+}
+
+/* Popup */
+.popup {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 350px;
+  animation: pop 0.3s ease;
+  position: relative;
+}
+
+.popup-content h2 {
+  text-align: center;
+  color: #2980b9;
+}
+
+.popup-content label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+.popup-content input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.popup-content button {
+  width: 100%;
+  margin-top: 15px;
+  background: #2980b9;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.popup-content button:hover {
+  background: #216da0;
+}
+
+#closePopup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  color: #555;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #2980b9;
+  color: white;
+  margin-top: 30px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-container input {
+    width: 85%;
+  }
+
+  .lab-card {
+    width: 90%;
+  }
+}

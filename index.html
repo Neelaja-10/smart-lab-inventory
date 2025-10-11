@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lab Inventory System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>🔬 Smart Lab Inventory System</h1>
+    <p class="tagline">Real-time management and tracking of lab equipment</p>
+  </header>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Search for an item, lab, or category...">
+    </div>
+    <button id="addItemBtn">➕ Add New Item</button>
+  </div>
+
+  <!-- Lab Cards -->
+  <div class="lab-container">
+    <!-- Chemistry Lab -->
+    <div class="lab-card" data-lab="Chemistry Lab">
+      <h2>Chemistry Lab</h2>
+      <table>
+        <tr><th>Item</th><th>Category</th><th>Location</th><th>Status</th></tr>
+        <tr><td>Ethanol 95%</td><td>Chemical</td><td>Cabinet 1</td><td class="available">Available</td></tr>
+        <tr><td>Sodium Chloride</td><td>Chemical</td><td>Cabinet 2</td><td class="available">Available</td></tr>
+        <tr><td>Burette</td><td>Glassware</td><td>Rack 3</td><td class="booked">Booked</td></tr>
+      </table>
+    </div>
+
+    <!-- Physics Lab -->
+    <div class="lab-card" data-lab="Physics Lab">
+      <h2>Physics Lab</h2>
+      <table>
+        <tr><th>Item</th><th>Category</th><th>Location</th><th>Status</th></tr>
+        <tr><td>Voltmeter</td><td>Electrical</td><td>Shelf 1</td><td class="available">Available</td></tr>
+        <tr><td>Ammeter</td><td>Electrical</td><td>Shelf 2</td><td class="booked">Booked</td></tr>
+        <tr><td>Prism</td><td>Optics</td><td>Drawer 4</td><td class="available">Available</td></tr>
+      </table>
+    </div>
+
+    <!-- Computer Lab -->
+    <div class="lab-card" data-lab="Computer Lab">
+      <h2>Computer Lab</h2>
+      <table>
+        <tr><th>Item</th><th>Category</th><th>Location</th><th>Status</th></tr>
+        <tr><td>Desktop PC</td><td>Hardware</td><td>Row A</td><td class="available">Available</td></tr>
+        <tr><td>Raspberry Pi Kit</td><td>Hardware</td><td>Row B</td><td class="available">Available</td></tr>
+        <tr><td>Network Switch</td><td>Networking</td><td>Rack C</td><td class="booked">Booked</td></tr>
+      </table>
+    </div>
+
+    <!-- Electronics Lab -->
+    <div class="lab-card" data-lab="Electronics Lab">
+      <h2>Electronics Lab</h2>
+      <table>
+        <tr><th>Item</th><th>Category</th><th>Location</th><th>Status</th></tr>
+        <tr><td>Arduino UNO</td><td>Microcontroller</td><td>Box 1</td><td class="available">Available</td></tr>
+        <tr><td>Breadboard</td><td>Component</td><td>Drawer 2</td><td class="available">Available</td></tr>
+        <tr><td>Resistor Kit</td><td>Component</td><td>Rack 1</td><td class="booked">Booked</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Add Item Popup -->
+  <div id="popupForm" class="popup">
+    <div class="popup-content">
+      <span id="closePopup">&times;</span>
+      <h2>Add New Item</h2>
+      <form>
+        <label>Item Name</label>
+        <input type="text" placeholder="Enter item name" required>
+
+        <label>Category</label>
+        <input type="text" placeholder="Enter category" required>
+
+        <label>Location</label>
+        <input type="text" placeholder="Enter location" required>
+
+        <label>Lab</label>
+        <select required>
+          <option value="">Select Lab</option>
+          <option>Chemistry Lab</option>
+          <option>Physics Lab</option>
+          <option>Computer Lab</option>
+          <option>Electronics Lab</option>
+        </select>
+
+        <button type="button" id="saveBtn">Save Item</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Smart Lab Project | Team Innovators (4 Members)</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    // Search Filter
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('keyup', () => {
+      const filter = searchInput.value.toLowerCase();
+      const labCards = document.querySelectorAll('.lab-card');
+
+      labCards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(filter) ? '' : 'none';
+      });
+    });
+
+    // Popup Logic
+    const addItemBtn = document.getElementById('addItemBtn');
+    const popupForm = document.getElementById('popupForm');
+    const closePopup = document.getElementById('closePopup');
+    const saveBtn = document.getElementById('saveBtn');
+
+    addItemBtn.addEventListener('click', () => popupForm.style.display = 'flex');
+    closePopup.addEventListener('click', () => popupForm.style.display = 'none');
+
+    saveBtn.addEventListener('click', () => {
+      alert("✅ Item added successfully (Demo mode — not saved to database)");
+      popupForm.style.display = 'none';
+    });
+
+    window.onclick = function(event) {
+      if (event.target == popupForm) {
+        popupForm.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
